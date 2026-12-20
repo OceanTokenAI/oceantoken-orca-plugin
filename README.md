@@ -26,7 +26,7 @@ Your launch is left alone when:
 
    Orca shows what the plugin needs (its own worker, its own encrypted secret and settings) and asks you to approve it.
 
-2. Get an API key at [oceantoken.ai](https://app.oceantoken.ai/ui/signup/?ref=orca) (API keys page in the console).
+2. Get an API key at [oceantoken.ai](https://app.oceantoken.ai/ui/signup/?return_to=%2Fui%2F%3Fsection%3Dkeys%26new%3D1&utm_source=orca&utm_medium=plugin&utm_campaign=oceantoken-plugin) (API keys page in the console).
 3. Open the **OceanToken** panel, paste the key and press **Save key**. The plugin checks the key against your balance before storing it.
 4. Start Claude Code or Codex from Orca's new-tab menu as usual.
 

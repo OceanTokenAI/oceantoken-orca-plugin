@@ -3,7 +3,7 @@ import * as panel from './panel'
 
 const settings = { baseUrl: 'https://api.oceantoken.ai', claudeEnabled: true, claudeModel: 'anthropic/claude-sonnet-5', claudeFastModel: 'anthropic/claude-haiku-4.5', codexEnabled: true, codexModel: 'openai/gpt-5.5' }
 
-test('asks for a key and links to sign-up with ref=orca', async () => {
+test('asks for a key and links to sign-up tagged utm_source=orca', async () => {
   let saved = ''
   const host = mockHost({
     requests: {
@@ -15,7 +15,8 @@ test('asks for a key and links to sign-up with ref=orca', async () => {
   const view = await mount(panel, { host })
   const signup = view.find({ text: 'Create one' }) as any
   assert.ok(signup)
-  assert.ok(String(signup.props?.href ?? '').includes('ref=orca'))
+  assert.ok(String(signup.props?.href ?? '').includes('utm_source=orca&utm_medium=plugin'))
+  assert.ok(!/[?&]ref=/.test(String(signup.props?.href ?? '')))
   await view.type({ label: 'API key' }, 'sk-good-12345678')
   await view.press({ text: 'Save key' })
   assert.equal(saved, 'sk-good-12345678')
