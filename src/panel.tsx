@@ -22,7 +22,9 @@ import {
   type PanelContext
 } from 'orca'
 
-const SIGNUP = 'https://app.oceantoken.ai/ui/signup/?ref=orca'
+// utm tags, not ?ref=: the console records utm_source with the new account (where it came from); ?ref= is read only
+// for reseller partners and is dropped for everyone else.
+const SIGNUP = 'https://app.oceantoken.ai/ui/signup/?return_to=%2Fui%2F%3Fsection%3Dkeys%26new%3D1&utm_source=orca&utm_medium=plugin&utm_campaign=oceantoken-plugin'
 const KEYS_PAGE = 'https://app.oceantoken.ai/ui/api-keys'
 const DOCS = 'https://docs.oceantoken.ai'
 

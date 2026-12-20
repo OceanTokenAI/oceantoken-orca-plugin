@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "oceantoken",
   "name": "OceanToken",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run Claude Code and Codex in Orca on OceanToken: one API key for Claude, GPT, Gemini, DeepSeek, Qwen and more, with your balance in the status bar.",
   "author": { "name": "OceanToken", "url": "https://oceantoken.ai" },
   "repository": "https://github.com/OceanTokenAI/oceantoken-orca-plugin",
