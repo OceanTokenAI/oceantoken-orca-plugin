@@ -1,0 +1,98 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "oceantoken",
+  "name": "OceanToken",
+  "version": "0.1.0",
+  "description": "Run Claude Code and Codex in Orca on OceanToken: one API key for Claude, GPT, Gemini, DeepSeek, Qwen and more, with your balance in the status bar.",
+  "author": { "name": "OceanToken", "url": "https://oceantoken.ai" },
+  "repository": "https://github.com/OceanTokenAI/oceantoken-orca-plugin",
+  "homepage": "https://oceantoken.ai",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": { "orca": ">=1.4.276" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "oceantoken",
+        "title": "OceanToken",
+        "icon": "zap",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      { "id": "refresh", "title": "OceanToken: Refresh balance" }
+    ],
+    "hooks": [
+      { "event": "agent.launch.before", "onError": "pass" }
+    ],
+    "statusBarItems": [
+      {
+        "id": "balance",
+        "text": "OceanToken",
+        "icon": "zap",
+        "tooltip": "OceanToken: open the OceanToken panel in the right sidebar to add your API key",
+        "command": "refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "claudeEnabled",
+        "title": "Claude Code uses OceanToken",
+        "description": "Claude Code agents Orca launches get OceanToken's address and your key. Agents that already set ANTHROPIC_BASE_URL in Settings > Agents are left alone.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "claudeModel",
+        "title": "Claude Code main model",
+        "description": "Model id as listed by OceanToken, for example anthropic/claude-sonnet-5.",
+        "type": "string",
+        "default": "anthropic/claude-sonnet-5",
+        "maxLength": 120
+      },
+      {
+        "key": "claudeFastModel",
+        "title": "Claude Code fast model",
+        "description": "Used by Claude Code for quick background tasks.",
+        "type": "string",
+        "default": "anthropic/claude-haiku-4.5",
+        "maxLength": 120
+      },
+      {
+        "key": "codexEnabled",
+        "title": "Codex uses OceanToken",
+        "description": "Codex agents Orca launches use OceanToken as their model provider (Responses API). Your ~/.codex/config.toml is not changed.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "codexModel",
+        "title": "Codex model",
+        "description": "Model id as listed by OceanToken, for example openai/gpt-5.5. Used unless you pass --model yourself.",
+        "type": "string",
+        "default": "openai/gpt-5.5",
+        "maxLength": 120
+      },
+      {
+        "key": "baseUrl",
+        "title": "API address",
+        "description": "Leave as is unless OceanToken support gives you another address.",
+        "type": "string",
+        "default": "https://api.oceantoken.ai",
+        "maxLength": 200
+      }
+    ],
+    "mcpServers": [
+      { "name": "oceantoken", "url": "https://mcp.oceantoken.ai/mcp" }
+    ]
+  },
+  "capabilities": [
+    { "kind": "secrets:own" },
+    { "kind": "settings:own" }
+  ]
+}
